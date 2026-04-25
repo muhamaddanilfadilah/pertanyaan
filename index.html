@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pertanyaan</title>
+<style>
+  body {
+    background: #0f172a;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: Arial;
+    text-align: center;
+  }
+
+  .box {
+    background: #1e293b;
+    padding: 30px;
+    border-radius: 12px;
+  }
+
+  h2 {
+    margin-bottom: 20px;
+  }
+
+  button {
+    margin: 10px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background: #38bdf8;
+    color: black;
+  }
+
+  #bad {
+    position: absolute;
+    background: #ef4444;
+    color: white;
+  }
+
+  .hidden {
+    display: none;
+  }
+</style>
+</head>
+<body>
+
+<!-- HALAMAN PERTANYAAN -->
+<div class="box" id="questionPage">
+  <h2>danil gimana orangnya?</h2>
+  
+  <button onclick="showResult()">ganteng</button>
+  <button onclick="showResult()">suka banget</button>
+  <button onclick="showResult()">idaman</button>
+  <button id="bad">gasuka</button>
+</div>
+
+<!-- HALAMAN HASIL -->
+<div class="box hidden" id="resultPage">
+  <h2>oke makasih lopyu</h2>
+  <button onclick="goBack()">kembali</button>
+</div>
+
+<script>
+function showResult() {
+  document.getElementById("questionPage").classList.add("hidden");
+  document.getElementById("resultPage").classList.remove("hidden");
+}
+
+function goBack() {
+  document.getElementById("resultPage").classList.add("hidden");
+  document.getElementById("questionPage").classList.remove("hidden");
+}
+
+const bad = document.getElementById("bad");
+
+bad.addEventListener("click", (e) => {
+  e.preventDefault();
+  const x = Math.random() * (window.innerWidth - 100);
+  const y = Math.random() * (window.innerHeight - 50);
+  bad.style.left = x + "px";
+  bad.style.top = y + "px";
+});
+</script>
+
+</body>
+</html>
